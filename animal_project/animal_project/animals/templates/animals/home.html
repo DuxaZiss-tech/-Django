@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Главная</title>
+<style>
+body{font-family:Arial;margin:40px}
+a{color:#2a6;font-size:18px;display:block;margin:10px 0}
+</style></head>
+<body>
+<h1>Проект Django: животные и игры</h1>
+<a href="{% url 'mammal_list' %}">Млекопитающие</a>
+<a href="{% url 'bird_list' %}">Птицы</a>
+<a href="{% url 'board_game_list' %}">Настольные игры</a>
+<a href="{% url 'video_game_list' %}">Видеоигры</a>
+</body>
+</html>

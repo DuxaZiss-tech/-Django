@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Птицы</title>
+<style>
+table{border-collapse:collapse;width:60%;margin-top:10px}
+th,td{border:1px solid #333;padding:8px;text-align:left}
+th{background-color:#f2f2f2}
+</style></head>
+<body>
+<h1>Список птиц</h1>
+<form method="get">
+<input type="text" name="search" value="{{ search_query }}" placeholder="Поиск по названию или размаху...">
+<button type="submit">Найти</button>
+</form>
+{% if birds %}
+<table>
+<tr><th>Название</th><th>Место обитания</th><th>Размах крыльев (м)</th></tr>
+{% for bird in birds %}
+<tr>
+<td>{{ bird.get_name }}</td>
+<td>{{ bird.get_habitat }}</td>
+<td>{{ bird.get_wingspan }}</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>нет результатов, соответствующих поиску</p>
+{% endif %}
+</body>
+</html>

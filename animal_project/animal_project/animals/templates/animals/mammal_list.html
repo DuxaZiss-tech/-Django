@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Млекопитающие</title></head>
+<body>
+<h1>Список млекопитающих</h1>
+<form method="get">
+<input type="text" name="search" value="{{ search_query }}" placeholder="Введите название или место обитания...">
+<button type="submit">Найти</button>
+</form>
+{% if mammals %}
+<table border="1" cellpadding="5">
+<tr><th>Название</th><th>Место обитания</th><th>Цвет шерсти</th></tr>
+{% for mammal in mammals %}
+<tr>
+<td>{{ mammal.get_name }}</td>
+<td>{{ mammal.get_habitat }}</td>
+<td>{{ mammal.get_fur_color }}</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>нет результатов, соответствующих поиску</p>
+{% endif %}
+</body>
+</html>

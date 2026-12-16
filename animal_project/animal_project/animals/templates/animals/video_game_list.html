@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Видеоигры</title>
+<style>
+table{border-collapse:collapse;width:60%;margin-top:10px}
+th,td{border:1px solid #333;padding:8px;text-align:left}
+th{background-color:#d0d0d0}
+</style></head>
+<body>
+<h1>Видеоигры</h1>
+<form method="get">
+<input type="text" name="search" value="{{ search_query }}" placeholder="Поиск...">
+<button type="submit">Найти</button>
+</form>
+{% if games %}
+<table>
+<tr><th>Название</th><th>Платформа</th><th>Жанр</th></tr>
+{% for game in games %}
+<tr>
+<td>{{ game.get_title }}</td>
+<td>{{ game.get_platform }}</td>
+<td>{{ game.get_genre }}</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p>нет результатов, соответствующих поиску</p>
+{% endif %}
+</body>
+</html>
